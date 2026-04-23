@@ -5,6 +5,11 @@ export const appSettings = {
   appTagline: 'Gestión comercial, inventario y reportes para farmacia',
   apiBaseUrl: 'http://localhost:8082/api',
   authStorageKey: 'botica-horizonte-auth',
+  demoMode: true,
+  demoStorageKey: 'botica-horizonte-demo-store',
+  demoNetworkDelayMs: 180,
+  demoBadgeLabel: 'Modo demo',
+  demoBadgeCaption: 'Datos temporales de muestra',
   developmentCredentials: [
     {
       rolNombre: 'Administrador',

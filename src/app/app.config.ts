@@ -7,13 +7,13 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
-import { authTokenInterceptor } from './core/services';
+import { authTokenInterceptor, demoApiInterceptor } from './core/services';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideHttpClient(withFetch(), withInterceptors([authTokenInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([authTokenInterceptor, demoApiInterceptor])),
     provideRouter(
       routes,
       withComponentInputBinding(),

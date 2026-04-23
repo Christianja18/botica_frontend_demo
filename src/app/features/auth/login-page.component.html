@@ -58,11 +58,23 @@
     </div>
 
     <div class="login-hero-body">
-      <span class="pill login-pill">Acceso centralizado</span>
+      <div class="login-pill-row">
+        <span class="pill login-pill">Acceso centralizado</span>
+        @if (demoMode) {
+          <span class="pill login-pill login-pill-demo">{{ demoBadgeLabel }}</span>
+        }
+      </div>
       <h2>Todo lo importante, sin distracciones.</h2>
       <p class="login-support">
         Ingresa con tu cuenta para continuar con ventas, inventario, boletas y reportes en un entorno simple y claro.
       </p>
+
+      @if (demoMode) {
+        <article class="login-demo-callout">
+          <strong>{{ demoBadgeLabel }}</strong>
+          <p>{{ demoBadgeCaption }}. Los registros creados durante la presentacion solo se guardan de manera temporal.</p>
+        </article>
+      }
 
       <div class="login-benefits">
         <article class="login-benefit">
@@ -85,11 +97,31 @@
     <div class="login-panel-head">
       <p class="page-kicker">Acceso</p>
       <h2 class="login-title">Ingresar al sistema</h2>
-      <p class="panel-subtitle">Escribe tu correo y tu clave para continuar.</p>
+      <p class="panel-subtitle">
+        {{ demoMode ? 'Usa una cuenta demo para recorrer el sistema o escribe tus credenciales manualmente.' : 'Escribe tu correo y tu clave para continuar.' }}
+      </p>
     </div>
 
     @if (errorMessage()) {
       <div class="banner banner-error">{{ errorMessage() }}</div>
+    }
+
+    @if (demoMode) {
+      <section class="login-demo-credentials">
+        <div class="login-demo-header">
+          <strong>Cuentas de demostracion</strong>
+          <span>Selecciona un perfil para autocompletar el acceso.</span>
+        </div>
+        <div class="login-demo-list">
+          @for (credential of demoCredentials; track credential.email) {
+            <button class="login-demo-card" type="button" (click)="useDemoCredential(credential.email, credential.password)">
+              <strong>{{ credential.rolNombre }}</strong>
+              <span>{{ credential.email }}</span>
+              <small>Clave: {{ credential.password }}</small>
+            </button>
+          }
+        </div>
+      </section>
     }
 
     <form class="login-form" [formGroup]="form" (ngSubmit)="submit()">

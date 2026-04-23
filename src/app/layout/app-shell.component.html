@@ -8,6 +8,9 @@
         <p class="brand-kicker">Botiquín & bazar</p>
         <h1 class="brand-title">{{ appName }}</h1>
         <p class="brand-copy">{{ appTagline }}</p>
+        @if (demoMode) {
+          <div class="shell-demo-pill">{{ demoBadgeLabel }} · {{ demoBadgeCaption }}</div>
+        }
       </div>
     </div>
     @for (section of sections(); track section.title) {
@@ -37,6 +40,9 @@
       <div class="shell-heading">
         <p class="page-kicker">Sistema Integral</p>
         <h2 class="shell-title">{{ appName }}</h2>
+        @if (demoMode) {
+          <p class="shell-demo-caption">{{ demoBadgeLabel }} · {{ demoBadgeCaption }}</p>
+        }
       </div>
 
       <div class="shell-user">

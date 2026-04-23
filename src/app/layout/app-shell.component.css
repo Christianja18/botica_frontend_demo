@@ -72,6 +72,17 @@
   max-width: 17ch;
 }
 
+.shell-demo-pill {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(103, 211, 196, 0.28), rgba(33, 78, 165, 0.14));
+  color: var(--text-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .sidebar-meta,
 .nav-section {
   margin-top: 1.3rem;
@@ -145,6 +156,12 @@
   margin: 0.2rem 0 0;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+.shell-demo-caption {
+  margin: 0.15rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
 }
 
 .shell-content {

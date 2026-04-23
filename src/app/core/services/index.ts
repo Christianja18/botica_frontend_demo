@@ -1,6 +1,7 @@
 export * from './api';
 export * from './app';
 export * from './auth';
+export * from './demo';
 export * from './http';
 export * from '../../features/boletas/services';
 export * from '../../features/backups/services';

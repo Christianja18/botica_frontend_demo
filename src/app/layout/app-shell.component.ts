@@ -30,6 +30,9 @@ export class AppShellComponent {
 
   readonly appName = appSettings.appName;
   readonly appTagline = appSettings.appTagline;
+  readonly demoMode = appSettings.demoMode;
+  readonly demoBadgeLabel = appSettings.demoBadgeLabel;
+  readonly demoBadgeCaption = appSettings.demoBadgeCaption;
   readonly currentUser = this.auth.user;
   readonly sidebarOpen = signal(false);
 

@@ -20,6 +20,10 @@ export class LoginPageComponent {
 
   readonly appName = appSettings.appName;
   readonly appTagline = appSettings.appTagline;
+  readonly demoMode = appSettings.demoMode;
+  readonly demoBadgeLabel = appSettings.demoBadgeLabel;
+  readonly demoBadgeCaption = appSettings.demoBadgeCaption;
+  readonly demoCredentials = appSettings.developmentCredentials;
   readonly loading = signal(false);
   readonly submitted = signal(false);
   readonly errorMessage = signal<string | null>(null);
@@ -59,5 +63,10 @@ export class LoginPageComponent {
   controlInvalid(key: 'email' | 'password'): boolean {
     const control = this.form.controls[key];
     return control.invalid && this.submitted();
+  }
+
+  useDemoCredential(email: string, password: string): void {
+    this.form.patchValue({ email, password });
+    this.errorMessage.set(null);
   }
 }
